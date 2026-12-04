@@ -1,0 +1,75 @@
+__THEME_HEAD__
+
+<div class="top">
+  <div class="logo">RIHAN ADMIN</div><div class="spacer"></div>
+  <button class="ghost sm">Dashboard</button>
+</div>
+
+<div class="wrap">
+  <div id="gate" class="card pad" style="max-width:380px;margin:40px auto">
+    <label>Admin Password</label><input id="ap" type="password">
+    <button id="agate" style="width:100%;margin-top:14px">Enter</button>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="card stat"><div class="k">Users</div><div class="v" id="a-users">0</div></div>
+      <div class="card stat"><div class="k">Credits</div><div class="v" id="a-credits">0</div></div>
+      <div class="card stat"><div class="k">Bots</div><div class="v" id="a-bots">0</div></div>
+      <div class="card stat"><div class="k">Matches</div><div class="v" id="a-matches">0</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" data-t="users">Users</div>
+      <div class="tab" data-t="coupons">Coupons</div>
+      <div class="tab" data-t="notices">Notices</div>
+      <div class="tab" data-t="engine">Engine</div>
+      <div class="tab" data-t="logs">Logs</div>
+    </div>
+
+    <div class="card pad" data-p="users">
+      <div class="row">
+        <input id="nu" placeholder="username" style="flex:1">
+        <input id="np" placeholder="password" style="flex:1">
+        <input id="nc" type="number" placeholder="credits" value="0" style="width:110px">
+        <button id="ncreate">Create</button>
+      </div>
+      <table style="margin-top:14px"><thead><tr><th>User</th><th>Credits</th><th>Guilds</th><th></th></tr></thead>
+      <tbody id="ut"></tbody></table>
+    </div>
+
+    <div class="card pad" data-p="coupons" style="display:none">
+      <div class="row">
+        <input id="cc" type="number" value="100" style="width:130px">
+        <input id="cn" type="number" value="1" style="width:90px">
+        <button id="ccreate">Generate</button>
+        <button class="danger" id="cused">Delete Used</button>
+      </div>
+      <div id="clist" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card pad" data-p="notices" style="display:none">
+      <div class="row"><input id="nt" placeholder="title" style="flex:1"><input id="nm" placeholder="message" style="flex:2">
+        <button id="npost">Post</button></div>
+      <div id="nlist" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card pad" data-p="engine" style="display:none">
+      <div class="grid g2">
+        <div><label>Max concurrent matches (0 = ∞)</label><input id="e1" type="number" value="0"></div>
+        <div><label>Match idle timeout (s)</label><input id="e2" type="number" value="180"></div>
+        <div><label>Search timeout (s)</label><input id="e3" type="number" value="900"></div>
+        <div><label>Token cache TTL (s)</label><input id="e4" type="number" value="21600"></div>
+      </div>
+      <button id="esave" style="margin-top:14px">Save</button>
+    </div>
+
+    <div class="card pad" data-p="logs" style="display:none">
+      <div class="row" style="margin-bottom:10px"><button class="ghost sm" id="lclear">Clear</button></div>
+      <div class="log" id="alog"></div>
+    </div>
+  </div>
+</div>
+__THEME_BAR__
+
+

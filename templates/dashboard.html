@@ -1,0 +1,52 @@
+__THEME_HEAD__
+
+<div class="top">
+  <div class="logo">RIHAN GLORY</div>
+  <span class="pill p-online" id="badge">UNLIMITED</span>
+  <div class="spacer"></div>
+  <button class="ghost sm" id="refresh">↻</button>
+  <button class="ghost sm" id="pause-all">Pause All</button>
+  <button class="ghost sm" id="logout">Logout</button>
+</div>
+
+<div class="wrap">
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card stat"><div class="k">Accounts</div><div class="v" id="s-acc">0</div></div>
+    <div class="card stat"><div class="k">Online</div><div class="v" id="s-online">0</div></div>
+    <div class="card stat"><div class="k">Active Matches</div><div class="v" id="s-match">0</div></div>
+    <div class="card stat"><div class="k">Glory</div><div class="v" id="s-glory">0</div></div>
+    <div class="card stat"><div class="k">Matches / hr</div><div class="v" id="s-mph">0</div></div>
+    <div class="card stat"><div class="k">Cool-downs</div><div class="v" id="s-cd">0</div></div>
+  </div>
+
+  <div class="card pad" style="margin-bottom:16px">
+    <div class="row">
+      <div style="flex:1;min-width:150px"><label>Guild / Clan ID</label><input id="clan" placeholder="3101807266"></div>
+      <div><label>Region</label>
+        <select id="region">
+          <option>BD</option><option>IND</option><option>PK</option><option>ID</option>
+          <option>ME</option><option>SG</option><option>TH</option><option>VN</option>
+        </select>
+      </div>
+      <div style="width:110px"><label>Bots</label><input id="count" type="number" value="4" min="1"></div>
+      <div style="align-self:flex-end"><button id="create">Launch Squad</button></div>
+    </div>
+    <div id="prog" style="display:none;margin-top:14px">
+      <div class="muted" id="prog-text">...</div>
+      <div class="bar" style="margin-top:8px"><i id="prog-bar"></i></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div><h3 style="margin-bottom:10px;font-size:14px;letter-spacing:.1em">SQUADS</h3><div id="squads"></div></div>
+    <div>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h3 style="font-size:14px;letter-spacing:.1em">LIVE LOG</h3>
+        <button class="ghost sm" id="clear-log">Clear</button>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div>
+__THEME_BAR__
+

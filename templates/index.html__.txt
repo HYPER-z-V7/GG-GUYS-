@@ -1,0 +1,10 @@
+__THEME_HEAD__
+
+<div class="top"><div class="logo">RIHAN CONSOLE</div><div class="spacer"></div>
+  <button class="ghost sm">Dashboard</button></div>
+<div class="wrap">
+  <div class="card pad"><div class="log" id="log" style="height:70vh"></div></div>
+</div>
+__THEME_BAR__
+
+
