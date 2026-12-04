@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIHAN GLORY — Login</title>
+<link rel="stylesheet" href="/assets/theme.css">
+__THEME_HEAD__
+</head><body>
+<div class="center">
+  <div class="card pad" style="width:100%;max-width:390px">
+    <div class="logo" style="font-size:22px;text-align:center">RIHAN GLORY</div>
+    <p class="muted" style="text-align:center;margin:8px 0 18px">Unlimited BR Rank Glory Engine</p>
+
+    <label>Username</label><input id="u" autocomplete="username">
+    <label>Password</label><input id="p" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:16px">
+      <button id="go" style="flex:1">Login</button>
+      <button class="ghost" id="reg">Register</button>
+    </div>
+    <p class="muted" style="margin-top:14px;text-align:center">
+      Admin panel → <a href="/admin-panel">এখানে</a>
+    </p>
+  </div>
+</div>
+__THEME_BAR__
+<script>
+const $=s=>document.querySelector(s);
+$('#go').onclick=async()=>{
+  const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
+  const j=await r.json();
+  if(j.ok) location.href='/dashboard'; else alert(j.error||'fail');
+};
+$('#reg').onclick=async()=>{
+  const r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
+  const j=await r.json();
+  alert(j.ok?'অ্যাকাউন্ট তৈরি — এখন লগইন করো':(j.error||'fail'));
+};
+$('#p').onkeydown=e=>{if(e.key==='Enter')$('#go').click();};
+</script>
+<script src="/assets/app.js"></script>
+</body></html>
